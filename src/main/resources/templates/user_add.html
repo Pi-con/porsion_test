@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积分管理系统 - 添加用户</title>
+    <style>
+        /* 弹窗基础样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            width: 600px;
+            max-width: 90%;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-body {
+            padding: 20px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        /* 表单样式 */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        select.form-control {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 16px;
+        }
+
+        .avatar-upload {
+            display: flex;
+            align-items: center;
+        }
+
+        .avatar-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            margin-right: 15px;
+            overflow: hidden;
+            border: 1px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+
+        .avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .upload-btn {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* 底部按钮 */
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        /* 之前的样式保持不变... */
+
+        /* 新增成功提示样式 */
+        .success-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .success-notification.show {
+            transform: translateX(0);
+        }
+
+        .success-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: #4CAF50;
+        }
+
+        .success-content {
+            flex: 1;
+        }
+
+        .success-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .success-message {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.5);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            display: block;
+            height: 100%;
+            width: 100%;
+            background-color: white;
+            animation: progress 3s linear forwards;
+        }
+
+        @keyframes progress {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* 在原有的success-notification样式后面添加 */
+
+        /* 失败通知样式 */
+        .error-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #f44336; /* 红色背景 */
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .error-notification.show {
+            transform: translateX(0);
+        }
+
+        .error-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: #f44336;
+        }
+
+        .error-content {
+            flex: 1;
+        }
+
+        .error-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .error-message {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .error-notification .progress-bar::after {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+<!-- 这是模拟的弹窗，实际使用时需要JavaScript控制显示/隐藏 -->
+<div class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3 class="modal-title">添加新用户</h3>
+            <button class="modal-close" onclick="window.history.back()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-grid">
+                <!-- 第一列 -->
+                <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" class="form-control" placeholder="请输入用户名" required>
+                </div>
+
+                <!-- 第二列 -->
+                <div class="form-group">
+                    <label for="phone">手机号码</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="请输入手机号码">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" class="form-control" placeholder="请输入密码" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">确认密码</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="请再次输入密码" required>
+                </div>
+
+
+
+
+                <div class="form-group">
+                    <label for="userType">用户类型</label>
+                    <select id="userType" class="form-control" required>
+                        <option value="">-- 请选择用户类型 --</option>
+                        <option value="0">学生</option>
+                        <option value="1">教师</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">账户状态</label>
+                    <select id="status" class="form-control" required>
+                        <option value="active">正常</option>
+                        <option value="disabled">禁用</option>
+                    </select>
+                </div>
+
+                <!-- 全宽表单元素 -->
+                <div class="form-group full-width">
+                    <label>用户头像</label>
+                    <div class="avatar-upload">
+                        <div class="avatar-preview" id="avatarPreview">
+                            <span>头像预览</span>
+                        </div>
+                        <div>
+                            <button type="button" class="upload-btn">选择图片</button>
+                            <div style="font-size: 12px; color: #999; margin-top: 5px;">支持JPG/PNG格式，大小不超过2MB</div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary"  onclick="window.history.back()">取消</button>
+            <button class="btn btn-primary" onclick="addUser()">确认添加</button>
+        </div>
+    </div>
+
+    <!-- 新增成功提示元素 -->
+    <div class="success-notification" id="successNotification">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+            </svg>
+        </div>
+        <div class="success-content">
+            <div class="success-title">操作成功</div>
+            <div class="success-message">添加成功</div>
+        </div>
+        <div class="progress-bar"></div>
+    </div>
+    <!-- 失败通知元素 -->
+    <div class="error-notification" id="errorNotification">
+        <div class="error-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </div>
+        <div class="error-content">
+            <div class="error-title">操作失败</div>
+            <div class="error-message" id="errorMessage">添加失败</div>
+        </div>
+        <div class="progress-bar"></div>
+    </div>
+</div>
+
+<script>
+    // 这里应该是控制弹窗显示/隐藏的JavaScript代码
+    // 由于您要求功能无需实现，这里只做演示
+
+    // 模拟头像上传预览
+    document.querySelector('.upload-btn').addEventListener('click', function() {
+        // 实际项目中这里应该触发文件选择对话框
+        const avatarPreview = document.getElementById('avatarPreview');
+        avatarPreview.innerHTML = '<img src="https://via.placeholder.com/80" alt="用户头像">';
+    });
+</script>
+<script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+<script>
+//默认跳转login
+    $(document).ready(function() {
+        // 检查登录状态并加载用户信息
+        function checkLogin() {
+            $.ajax({
+                url: '/LoginApi/currentUser',
+                type: 'GET',
+                success: function(data) {
+                },
+                error: function() {
+                    window.location.href = '/';
+                }
+            });
+        }
+
+        // 初始检查
+        checkLogin();
+    });
+    //编写功能
+    /**
+     * 增加功能
+     * @returns {boolean}
+     */
+    function addUser(){
+        var username=$("#username").val();
+        var phone=$("#phone").val();
+        var password_Hash=$("#password").val()
+        var confirmPassword=$("#confirmPassword").val();
+        var status=$("#status").val();
+        var userType=$("#userType").val();
+
+
+        if (!username || !phone || !password_Hash || !confirmPassword ||!userType){
+            alert("请填写所有字段")
+            return
+        }
+        // 添加表单提交前的验证逻辑
+        if(!username || username.trim() === '') {
+            alert('用户名不能为空');
+            return false;
+        }
+
+        //手机号验证
+        if (phone.length!==11){
+            alert("手机号不正确")
+            return false;
+        }
+        if (!validatePhone(phone)){
+            alert("请输入正确的手机号")
+            return false;
+        }
+        //判断密码是否一致
+        if (password_Hash !== confirmPassword){
+            alert("密码不一致")
+            return false;
+        }
+        $.ajax({
+            url:"/UsersApi/addUser",
+            type:"post",
+            contentType:"application/json",
+            data:JSON.stringify({
+                username:username,
+                phone:phone,
+                password_Hash:password_Hash,
+                status:status,
+                userType:userType
+            })
+            , success: function (response){
+                showSuccessNotification();
+                setTimeout(function() {
+                    window.location.href = '/users'; // 返回首页
+                }, 3000);
+            }
+            , error: function (xhr, status, error) {
+                console.log("Error:", error);
+                // 使用新的错误提示
+                let errorMsg = "添加用户失败！";
+                showErrorNotification(errorMsg);
+            }
+
+        })
+        return false;
+    }
+
+    // 显示错误通知函数
+    function showErrorNotification(message) {
+        const notification = document.getElementById('errorNotification');
+        const messageElement = document.getElementById('errorMessage');
+
+        // 设置错误消息
+        messageElement.textContent = message || '操作失败';
+
+        notification.classList.add('show');
+
+        // 3秒后自动隐藏
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+
+    /**
+     * 正则表达式
+     * @param phone
+     * @returns {boolean}
+     */
+    function validatePhone(phone) {
+        // 最简单的11位手机号验证
+        const reg = /^1[3-9]\d{9}$/;
+        return reg.test(phone);
+    }
+
+    // 显示成功通知函数
+    function showSuccessNotification() {
+        const notification = document.getElementById('successNotification');
+        notification.classList.add('show');
+
+        // 3秒后自动隐藏
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+
+</script>
+</body>
+</html>

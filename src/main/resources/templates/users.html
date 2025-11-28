@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>积分管理系统 - 用户管理</title>
+  <style>
+    :root {
+      --primary-color: #4CAF50;
+      --secondary-color: #f8f9fa;
+      --sidebar-width: 250px;
+    }
+    body {
+      font-family: 'Microsoft YaHei', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      min-height: 100vh;
+      background-color: #f5f5f5;
+    }
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: #2c3e50;
+      color: white;
+      height: 100vh;
+      position: fixed;
+      padding-top: 20px;
+    }
+    .sidebar-header {
+      text-align: center;
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-menu li a {
+      display: block;
+      padding: 12px 20px;
+      color: white;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+    .sidebar-menu li a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    .sidebar-menu li a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    .sidebar-menu li a i {
+      margin-right: 10px;
+    }
+    .main-content {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 20px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 20px;
+      background-color: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+    .user-info {
+      display: flex;
+      align-items: center;
+    }
+    .user-info img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    .search-box {
+      padding: 8px 15px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      width: 300px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #45a049;
+    }
+    .btn-search {
+      padding: 8px 16px;
+      background-color: #337ab7;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-search:hover {
+      background-color: #286090;
+    }
+    .filter-group {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .filter-item {
+      display: flex;
+      align-items: center;
+    }
+    .filter-item label {
+      margin-right: 8px;
+      font-weight: bold;
+      color: #555;
+    }
+    .filter-item select, .filter-item input {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    .table-container {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background-color: #f8f8f8;
+      font-weight: bold;
+      color: #555;
+    }
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge-success {
+      background-color: #dff0d8;
+      color: #3c763d;
+    }
+    .badge-warning {
+      background-color: #f2dede;
+      color: #a94442;
+    }
+    .badge-danger {
+      background-color: #f2dede;
+      color: #a94442;
+    }
+    .action-btns a {
+      display: inline-block;
+      padding: 5px 10px;
+      margin-right: 5px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .edit-btn {
+      background-color: #5bc0de;
+      color: white;
+    }
+    .view-btn {
+      background-color: #5cb85c;
+      color: white;
+    }
+    .disable-btn {
+      background-color: #f0ad4e;
+      color: white;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pagination a {
+      color: #333;
+      padding: 8px 16px;
+      text-decoration: none;
+      border: 1px solid #ddd;
+      margin: 0 4px;
+    }
+    .pagination a.active {
+      background-color: var(--primary-color);
+      color: white;
+      border: 1px solid var(--primary-color);
+    }
+    .pagination a:hover:not(.active) {
+      background-color: #ddd;
+    }
+  </style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h2>积分管理系统</h2>
+  </div>
+  <ul class="sidebar-menu">
+    <li><a href="dashboard"><i>📊</i> 仪表盘</a></li>
+    <li><a href="points"><i>⭐</i> 积分管理</a></li>
+    <li><a href="users" class="active"><i>👥</i> 用户管理</a></li>
+    <li><a href="transactions"><i>🔄</i> 兑换记录</a></li>
+    <li><a href="my"><i>👤</i> 我的</a></li>
+    <li><a href="/"><i>🚪</i> 退出登录</a></li>
+    <li><a href="unfind.html"><i>👤</i>进粉</a></li>
+  </ul>
+</div>
+
+<div class="main-content">
+  <div class="header">
+    <h1>用户管理</h1>
+    <div class="user-info">
+      <img id="urlImage" src="" alt="用户头像">
+      <span id="username"></span>
+    </div>
+  </div>
+
+  <div class="action-bar">
+    <input type="text" class="search-box" id="searchInput" placeholder="搜索用户ID、姓名或手机号..." onkeyup="">
+    <button class="btn btn-primary" id="form_add" onclick="return false">添加用户</button>
+  </div>
+
+  <div class="filter-group">
+    <div class="filter-item">
+      <label for="status">状态:</label>
+      <select id="status">
+        <option value="">全部</option>
+        <option value="active">正常</option>
+        <option value="disabled">禁用</option>
+      </select>
+    </div>
+    <div class="filter-item">
+      <label for="reg-date">注册日期:</label>
+      <input type="date" id="reg-date">
+    </div>
+    <div class="filter-item">
+      <label for="level">等级:</label>
+      <select id="level">
+        <option value="">全部</option>
+        <option value="normal">普通会员</option>
+        <option value="silver">银牌会员</option>
+        <option value="gold">金牌会员</option>
+        <option value="platinum">白金会员</option>
+      </select>
+    </div>
+    <div>
+      <button class="btn-search" onclick="">搜索</button>
+    </div>
+  </div>
+
+  <div class="table-container" id="userTable">
+    <table>
+      <thead>
+      <tr>
+        <th>用户ID</th>
+        <th>用户</th>
+        <th>手机号</th>
+        <th>注册时间</th>
+        <th>会员等级</th>
+        <th>积分余额</th>
+        <th>状态</th>
+        <th>操作</th>
+      </tr>
+      </thead>
+      <tbody>
+      </tbody>
+    </table>
+
+    <div class="pagination">
+      <a href="#" class="page-prev">&laquo;</a>
+      <div class="page-links-container">
+        <a href="/users?offset=1" class="page-link">1</a>
+        <a href="/users?offset=2" class="page-link">2</a>
+        <a href="/users?offset=3" class="page-link">3</a>
+        <a href="/users?offset=4" class="page-link">4</a>
+        <a href="/users?offset=5" class="page-link">5</a>
+      </div>
+      <a href="#" class="page-next">&raquo;</a>
+    </div>
+  </div>
+</div>
+</body>
+<script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>'
+<link rel="stylesheet" href="css/users.css">
+<script>
+  //默认跳转login
+  $(document).ready(function() {
+    // 检查登录状态并加载用户信息
+    function checkLogin() {
+      $.ajax({
+        url: '/LoginApi/currentUser',
+        type: 'GET',
+        success: function(data) {
+          $.ajax({
+            url:'MyApi/getCurrentAvatar',
+            type:'post',
+            data:{
+              userId:data.id
+            },
+            success:function (data){
+              $('#urlImage').attr('src' , "http://localhost:8080"+data.avatar_url)
+              $('#username').html(data.username)
+            }
+          })
+        },
+        error: function() {
+          window.location.href = '/';
+        }
+      });
+
+      $(function (){
+        /**
+         * 分页
+         */
+        $(function() {
+          const pages = [[${pages}]];
+          // 全局变量存储分页信息
+          let paginationInfo = {
+
+            totalPages: pages, // 初始设为6，实际应从后端获取
+            currentPage: 1,
+            visiblePages: 5 // 可见的页码数量
+          };
+
+          // 初始化页面
+          initPage();
+
+
+          // 初始化页面
+          function initPage() {
+            // 从URL获取当前页码
+            const urlParams = new URLSearchParams(window.location.search);
+            paginationInfo.currentPage = parseInt(urlParams.get('offset')) || 1;
+
+            // 初始化分页
+            renderPagination();
+          }
+
+
+
+          var url = "/UsersApi/UsersListAll";
+          $.ajax({
+            url:url,
+            type: "post",
+            data: {
+              offset: paginationInfo.currentPage,
+            },
+            success: function(data) {
+              renderTable(data);
+              // 如果后端返回了总页数，更新分页信息
+              if(data.totalPages) {
+                paginationInfo.totalPages = data.totalPages;
+                renderPagination();
+              }
+              // 显示分页
+              $('.pagination').show();
+            },
+            error: function(xhr, status, error) {
+              alert('加载用户数据失败: ' + error);
+            }
+          })
+
+          // 渲染分页控件
+          function renderPagination() {
+            const { totalPages, currentPage, visiblePages } = paginationInfo;
+            const $container = $('.page-links-container');
+            $container.empty();
+
+            // 计算起始和结束页码
+            let startPage = Math.max(1, currentPage - Math.floor(visiblePages / 2));
+            let endPage = startPage + visiblePages - 1;
+
+            if (endPage > totalPages) {
+              endPage = totalPages;
+              startPage = Math.max(1, endPage - visiblePages + 1);
+            }
+
+            // 生成页码按钮
+            for (let i = startPage; i <= endPage; i++) {
+              const activeClass = i === currentPage ? 'active' : '';
+              $container.append(
+                      `<a href="/users?offset=${i}" class="page-link ${activeClass}">${i}</a>`
+              );
+            }
+
+            // 更新上一页/下一页状态
+            $('.page-prev').toggleClass('disabled', currentPage === 1);
+            $('.page-next').toggleClass('disabled', currentPage === totalPages);
+          }
+
+          // 分页按钮点击事件
+          $('.pagination').on('click', '.page-prev', function(e) {
+            e.preventDefault();
+            if (paginationInfo.currentPage > 1) {
+              paginationInfo.currentPage--;
+              navigateToPage();
+            }
+          });
+
+          $('.pagination').on('click', '.page-next', function(e) {
+            e.preventDefault();
+            if (paginationInfo.currentPage < paginationInfo.totalPages) {
+              paginationInfo.currentPage++;
+              navigateToPage();
+            }
+          });
+
+          $('.pagination').on('click', '.page-link', function(e) {
+            e.preventDefault();
+            const pageNum = parseInt($(this).text());
+            if (!isNaN(pageNum)) {
+              paginationInfo.currentPage = pageNum;
+              navigateToPage();
+            }
+          });
+
+          // 导航到指定页面
+          function navigateToPage() {
+            window.location.href = `/users?offset=${paginationInfo.currentPage}`;
+          }
+        });
+
+
+        /**
+         * 渲染表格数据
+         */
+        function renderTable(data) {
+          $("#userTable tbody").empty();
+          if (data.length === 0) {
+            $("#userTable tbody").append("<tr><td colspan='8' style='text-align: center;'>没有找到匹配的用户</td></tr>");
+            return;
+          }
+
+          for (var i = 0; i < data.length; i++) {
+            var tr = $("<tr></tr>");
+            tr.append($("<td></td>").text(data[i].user_id));
+            tr.append($("<td></td>").text(data[i].username));
+            tr.append($("<td></td>").text(data[i].phone));
+            tr.append($("<td></td>").text(data[i].register_date));
+
+            var membership_Name = $("<td></td>");
+            switch (data[i].membership_Name) {
+              case "gold":
+                membership_Name.text("金牌会员");
+                break;
+              case "silver":
+                membership_Name.text("银牌会员");
+                break;
+              case "platinum":
+                membership_Name.text("白金会员");
+                break;
+              default:
+                membership_Name.text("普通会员");
+            }
+            tr.append(membership_Name);
+
+            tr.append($("<td></td>").text(data[i].current_points));
+
+            // 状态显示
+            var statusText = "";
+            var statusClass = "";
+            if(data[i].status === "active") {
+              statusText = "启用";
+              statusClass = "badge-success";
+            } else if(data[i].status === "disabled") {
+              statusText = "禁用";
+              statusClass = "badge-warning";
+            } else {
+              statusText = data[i].status;
+              statusClass = "badge-warning";
+            }
+
+            tr.append("<td><span class='badge " + statusClass + "'>" + statusText + "</span></td>");
+
+            var status = "";
+            var statusCss = "";
+            if (data[i].status === "active") {
+              status = "禁用";
+              statusCss = "disable-btn";
+            } else if (data[i].status === "disabled") {
+              status = "启用";
+              statusCss = "disable-btn";
+            } else {
+              status = data[i].status;
+              statusCss = "disable-btn";
+            }
+
+            tr.append($("<td class='action-btns'><a class='edit-btn' href='users_adjuts?user_id="+data[i].user_id + "'>编辑</a> <a onclick='upStatus(\"" + data[i].user_id + "\", \"" + data[i].status + "\")' class='" + statusCss + "'>" + status + "</a></td>"));
+
+            $("#userTable tbody").append(tr);
+          }
+        }
+
+        /**
+         * 搜索用户
+         */
+      })
+    }
+
+    // 初始检查
+    checkLogin();
+  });
+
+</script>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)http://52888.danjinfen.top/administrators/express/index.html -->
+<html lang="zh-cn" style="height: auto; min-height: 100%;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>蛋进粉系统</title>
+    <link rel="icon" type="image/x-icon" href="http://52888.danjinfen.top/img/icon.png">
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+<!--bootstrap-->
+<link href="css/bootstrap.css" rel="stylesheet">
+<!--icon-->
+<link rel="stylesheet" href="css/font-awesome.min.css">
+<!--AdminLTE-->
+<link rel="stylesheet" href="css/AdminLTE.min.css">
+<link rel="stylesheet" href="css/my-skin-green-light.css">
+<style>
+    .skin-green-light .main-header .navbar {
+        background-color: #1b88b9 !important
+    }
+
+    .skin-green-light .main-header .logo {
+        background-color: #1b88b9 !important;
+        color: #fff;
+        border-bottom: 0 solid transparent
+    }
+
+    .main-sidebar {
+        width: 160px
+    }
+
+    .content-wrapper,
+    .main-footer {
+        margin-left: 160px
+    }
+</style>
+<link rel="stylesheet" href="css/layer.css" id="layuicss-layer"></head>
+<body class="skin-green-light sidebar-mini fixed" style="height: auto; min-height: 100%;">
+    <div class="wrapper" style="height: auto; min-height: 100%;">
+        <header class="main-header">
+    <a href="javascript:void(0);" class="logo">
+        <span class="logo-mini"><b><img src="./蛋进粉系统_files/logo-icon.png" style="width:20px; height:20px;"></b></span>
+        <span class="logo-lg" style="width: auto !important;">
+            <img src="./蛋进粉系统_files/logo-icon.png" style=" margin-top:-3px; margin-right:5px;height:26px;">
+            <span class="logo-text" style="font-size: 20px; font-weight: 800;z-index: 99999;">我的</span>
+        </span>
+    </a>
+    <nav class="navbar navbar-static-top" role="navigation">
+        <!-- <a href="javascript:void(0);" class="sidebar-toggle" data-toggle="push-menu" role="button">
+            <span class="sr-only">Toggle navigation</span>
+        </a> -->
+        <div class="navbar-custom-menu">
+            <ul class="nav navbar-nav">
+
+                <li class="dropdown notifications-menu hidden-xs">
+                    <a href="http://52888.danjinfen.top/index.html" target="_blank">
+                        <i class="fa fa-external-link"></i>
+                        <span style="color:white;font-weight: bold;">查询前端</span>
+
+                    </a>
+                </li>
+                <li class="dropdown notifications-menu hidden-xs">
+                    <a href="javascript:void(0);">
+                        <i class="fa fa-user"></i>
+                        <span style="color:white;font-weight: bold;">登录人:</span>【<span class="username">danjinfen</span>】
+
+                    </a>
+                </li>
+
+                <li class="dropdown notifications-menu hidden-xs">
+                    <a href="http://52888.danjinfen.top/logout">
+                        <i class="fa fa-sign-out"></i>
+                        <span style="color:white;font-weight: bold;">退出</span>
+
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+</header>
+<style>
+    .main-header .navbar {
+        margin-left: 260px !important;
+    }
+    .main-header .logo  {
+        width: 260px !important;
+    }
+    .main-header .logo {
+        text-align: left !important;
+    }
+</style>
+        <aside class="main-sidebar">
+    <div class="slimScrollDiv" style="position: relative; overflow: hidden; width: auto; height: 946px;"><section class="sidebar" style="overflow: hidden; width: auto; height: 946px;">
+        <ul class="sidebar-menu tree" id="main-sidebar-menus" data-widget="tree"><li class="header">管理菜单</li><li><a href="http://52888.danjinfen.top/administrators/index.html"><i class="fa fa-home text-blue"></i> <span>首页</span></a></li><li class="active"><a href="http://52888.danjinfen.top/administrators/express/index.html"><i class="fa fa-truck text-blue"></i> <span>物流数据管理</span></a></li><li><a href="http://52888.danjinfen.top/administrators/expressTaskUpload/index.html"><i class="fa fa-upload text-blue"></i> <span>上传任务管理</span></a></li><li><a href="http://52888.danjinfen.top/administrators/data/index.html"><i class="fa fa-database text-blue"></i> <span>数据维护</span></a></li><li><a href="http://52888.danjinfen.top/administrators/downFile/index.html"><i class="fa fa-database text-blue"></i> <span>导出数据</span></a></li><li><a href="http://52888.danjinfen.top/administrators/taskDelete/index.html"><i class="fa fa-database text-blue"></i> <span>删除数据</span></a></li><li><a href="http://52888.danjinfen.top/administrators/user/index.html"><i class="fa fa-user-o text-blue"></i> <span>管理员账号</span></a></li><li><a href="http://52888.danjinfen.top/administrators/sysConfig/index.html"><i class="fa fa-cog text-blue"></i> <span>系统设置</span></a></li><li><a href="http://52888.danjinfen.top/administrators/ips/index.html"><i class="fa fa-cog text-blue"></i> <span>IP白名单</span></a></li></ul>
+    </section><div class="slimScrollBar" style="background: rgb(0, 0, 0); width: 7px; position: absolute; top: -47px; opacity: 0.4; display: none; border-radius: 7px; z-index: 99; right: 1px; height: 946px;"></div><div class="slimScrollRail" style="width: 7px; height: 100%; position: absolute; top: 0px; display: none; border-radius: 7px; background: rgb(51, 51, 51); opacity: 0.2; z-index: 90; right: 1px;"></div></div>
+</aside>
+
+        <div class="content-wrapper" style="min-height: 996px;">
+            <section class="content-header">
+                <ol class="breadcrumb">
+                    <li><a href="http://52888.danjinfen.top/index.html"><i class="fa fa-home"></i> 管理首页</a></li>
+                    <li><a href="http://52888.danjinfen.top/express/index.html"><i class="fa fa-tv"></i> 物流信息管理</a></li>
+                </ol>
+            </section>
+
+            <section class="content container-fluid">
+                <div class="box box-info">
+                    <div class="overlay" style="display: none;">
+                        <i class="fa  fa-spinner fa-spin"></i>
+                    </div>
+
+                    <div class="box-header with-border" style="height: 41px;">
+                        <div class="box-title">
+                            <div class="input-group input-group-sm " style="width:500px;margin-top:-5px">
+
+                                <form class="form-inline" id="searchForm" onsubmit="return false;">
+                                    <div class="form-group form-group-sm">
+                                        <div class="input-group">asdf
+<!--                                            <span class="input-group-addon" style="background-color:#f1f4f5;">关键词:</span>-->
+                                            <div class="input-group-prepend">
+                                                <select class="form-control" name="type" id="type">
+                                                    <option value="phone">号码1</option>
+                                                    <option value="name">姓名</option>
+                                                    <option value="address">地址</option>
+                                                </select>
+                                                <input type="text" id="w" name="w" class="form-control" placeholder="输入内容">
+                                            </div>
+
+                                            <span class="input-group-btn"><button class="btn btn-sm btn-success" onclick="expressRefresh();" type="button">搜索</button></span>
+                                        </div>
+                                    </div>
+
+                                </form>
+                                <script>
+                                    //document.onkeydown=keyDownSearch;
+                                    function keyDownSearch(e) {
+                                        // 兼容FF和IE和Opera
+                                        var theEvent = e || window.event;
+                                        var code = theEvent.keyCode || theEvent.which || theEvent.charCode;
+                                        if (code == 13) {
+                                            expressRefresh();
+                                            return false;
+                                        }
+                                        return true;
+                                    }
+                                    document.getElementById('searchForm').onkeydown=keyDownSearch;
+                                </script>
+                            </div>
+                        </div>
+
+                        <div class="box-tools pull-right">
+
+                            <div class="form-inline">
+                                <button id="refresh" type="button" class="btn btn-sm btn-default" onclick="expressRefresh();">
+                                    <i class="fa fa-refresh"></i>
+                                </button>
+                                <button id="add" type="button" class="btn btn-sm bg-blue" onclick="expressWindowAdd();">
+                                    <i class="fa fa-plus-circle" aria-hidden="true"></i> 添加
+                                </button>
+                                <button id="deletes" type="button" class="btn btn-sm btn-warning" onclick="expressDeletes()">
+                                    <i class="fa fa-recycle"></i> 删除
+                                </button>
+
+                                <button id="upload" type="button" class="btn btn-sm btn-success" onclick="expressWindowUpload();">
+                                    <i class="fa fa-upload"></i> 上传数据
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="box-body" style="overflow: hidden;">
+                        <div class="bootstrap-table"><div class="fixed-table-toolbar"></div><div class="fixed-table-container" style="padding-bottom: 0px;"><div class="fixed-table-header" style="display: none;"><table></table></div><div class="fixed-table-body"><div class="fixed-table-loading" style="top: 42px; display: none;">正在努力地加载数据中，请稍候……</div>
+                            <table class="table table-bordered table-sm table-hover table-striped" id="expressTable">
+                        <thead><tr>
+                            <th class="bs-checkbox " style="width: 15px; " data-field="0">
+                                <div class="th-inner "><input name="btSelectAll" type="checkbox"></div>
+                                <div class="fht-cell"></div></th>
+                            <th class="hidden-xs" style="" data-field="id">
+                                <div class="th-inner ">ID</div><div class="fht-cell"></div></th>
+                            <th style="" data-field="name"><div class="th-inner ">姓名</div><div class="fht-cell"></div></th><th style="" data-field="phone"><div class="th-inner ">电话</div><div class="fht-cell"></div></th><th class="hidden-xs" style="" data-field="address"><div class="th-inner ">详细地址</div><div class="fht-cell"></div></th><th class="hidden-xs" style="" data-field="note"><div class="th-inner ">备注</div><div class="fht-cell"></div></th><th style="" data-field="taskNameAndNote"><div class="th-inner ">关联</div><div class="fht-cell"></div></th><th style="" data-field="addDate"><div class="th-inner ">添加日期</div><div class="fht-cell"></div></th><th class="hidden-xs" style="width: 140px; " data-field="updateDate"><div class="th-inner ">修改日期</div><div class="fht-cell"></div></th><th style="text-align: center; width: 128px; " data-field="operate"><div class="th-inner ">操作</div><div class="fht-cell"></div></th></tr></thead><tbody><tr data-index="0" data-uniqueid="83381032"> <td class="bs-checkbox "><input data-index="0" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381032</td> <td style=""></td> <td style="">2348037730528</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="1" data-uniqueid="83381031"> <td class="bs-checkbox "><input data-index="1" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381031</td> <td style=""></td> <td style="">2348136577842</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="2" data-uniqueid="83381030"> <td class="bs-checkbox "><input data-index="2" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381030</td> <td style=""></td> <td style="">2347060512914</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="3" data-uniqueid="83381029" class="selected"> <td class="bs-checkbox "><input data-index="3" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381029</td> <td style=""></td> <td style="">2348136666861</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="4" data-uniqueid="83381028"> <td class="bs-checkbox "><input data-index="4" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381028</td> <td style=""></td> <td style="">2348034933726</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="5" data-uniqueid="83381027"> <td class="bs-checkbox "><input data-index="5" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381027</td> <td style=""></td> <td style="">2348133151917</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="6" data-uniqueid="83381026"> <td class="bs-checkbox "><input data-index="6" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381026</td> <td style=""></td> <td style="">2347038415757</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="7" data-uniqueid="83381025"> <td class="bs-checkbox "><input data-index="7" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381025</td> <td style=""></td> <td style="">2347047318675</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="8" data-uniqueid="83381024"> <td class="bs-checkbox "><input data-index="8" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381024</td> <td style=""></td> <td style="">2348097323347</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="9" data-uniqueid="83381023"> <td class="bs-checkbox "><input data-index="9" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381023</td> <td style=""></td> <td style="">2348153063840</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="10" data-uniqueid="83381022"> <td class="bs-checkbox "><input data-index="10" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381022</td> <td style=""></td> <td style="">2348038143813</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="11" data-uniqueid="83381021"> <td class="bs-checkbox "><input data-index="11" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381021</td> <td style=""></td> <td style="">2347065764819</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="12" data-uniqueid="83381020"> <td class="bs-checkbox "><input data-index="12" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381020</td> <td style=""></td> <td style="">2347037336408</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="13" data-uniqueid="83381019"> <td class="bs-checkbox "><input data-index="13" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381019</td> <td style=""></td> <td style="">2347061035103</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="14" data-uniqueid="83381018"> <td class="bs-checkbox "><input data-index="14" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381018</td> <td style=""></td> <td style="">2348036644092</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="15" data-uniqueid="83381017"> <td class="bs-checkbox "><input data-index="15" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381017</td> <td style=""></td> <td style="">2348072096804</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="16" data-uniqueid="83381016"> <td class="bs-checkbox "><input data-index="16" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381016</td> <td style=""></td> <td style="">2348034249160</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="17" data-uniqueid="83381015"> <td class="bs-checkbox "><input data-index="17" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381015</td> <td style=""></td> <td style="">2348136806391</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="18" data-uniqueid="83381014"> <td class="bs-checkbox "><input data-index="18" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381014</td> <td style=""></td> <td style="">2348067988344</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr><tr data-index="19" data-uniqueid="83381013"> <td class="bs-checkbox "><input data-index="19" name="btSelectItem" type="checkbox"></td> <td class="hidden-xs" style="">83381013</td> <td style=""></td> <td style="">2349166860648</td> <td class="hidden-xs" style="">11-22下载</td> <td class="hidden-xs" style=""></td> <td style="">-</td> <td style="">25-11-23 01:10:20</td> <td class="hidden-xs" style="width: 140px; "></td> <td style="text-align: center; width: 128px; "><a class="_update btn btn-success btn-xs"><i class="fa fa-edit"></i> 修改</a> <a class="_delete btn btn-warning btn-xs"><i class="fa fa-remove"></i> 删除</a> </td> </tr></tbody></table></div><div class="fixed-table-footer" style="display: none;"><table><tbody><tr></tr></tbody></table></div></div><div class="fixed-table-pagination" style=""><div class="pull-left pagination-detail"><span class="pagination-info">显示:1~20-总计:765716</span><span class="page-list"><span class="btn-group dropup"><button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown"><span class="page-size">20</span> <span class="caret"></span></button><ul class="dropdown-menu" role="menu"><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">5</a></li><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">10</a></li><li role="menuitem" class="active"><a href="http://52888.danjinfen.top/administrators/express/index.html#">20</a></li><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">25</a></li><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">30</a></li><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">50</a></li><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">100</a></li><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">200</a></li><li role="menuitem" class=""><a href="http://52888.danjinfen.top/administrators/express/index.html#">500</a></li></ul></span></span></div><div class="pull-right pagination"><ul class="pagination"><li class="page-item page-pre"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">‹</a></li><li class="page-item active"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">1</a></li><li class="page-item"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">2</a></li><li class="page-item"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">3</a></li><li class="page-item"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">4</a></li><li class="page-item"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">5</a></li><li class="page-item page-last-separator disabled"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">...</a></li><li class="page-item page-last"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">38286</a></li><li class="page-item page-next"><a class="page-link" href="http://52888.danjinfen.top/administrators/express/index.html#">›</a></li></ul></div></div></div><div class="clearfix"></div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="expressWindow_add" style="display:none;">
+        <section class="content container-fluid">
+            <div class="overlay" style="display: none;">
+                <i class="fa  fa-spinner fa-spin"></i>
+            </div>
+            <div class="box-body">
+                <form id="expressForm_add" autocomplete="off" onsubmit="return false">
+                    <div class="form-group">;
+                        <label for="name_add" class="text-right control-label">姓名ttt:</label>
+                        <input type="text" class="form-control" value="" name="name" id="name_add" placeholder="姓名">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone_add" class="text-right control-label">电话:</label>
+                        <input type="number" class="form-control" value="" name="phone" id="phone_add" placeholder="电话">
+                    </div>
+
+                    <!--<div class="form-group">-->
+                        <!--<label for="province_add" class="text-right control-label">省:</label>-->
+                        <!--<input type="text" class="form-control" value="" name="province" id="province_add" placeholder="省">-->
+                    <!--</div>-->
+
+                    <!--<div class="form-group">-->
+                        <!--<label for="city_add" class="text-right control-label">市:</label>-->
+                        <!--<input type="text" class="form-control" value="" name="city" id="city_add" placeholder="市">-->
+                    <!--</div>-->
+
+                    <!--<div class="form-group">-->
+                        <!--<label for="town_add" class="text-right control-label">区/县:</label>-->
+                        <!--<input type="text" class="form-control" value="" name="town" id="town_add" placeholder="区/县">-->
+                    <!--</div>-->
+                    <div class="form-group">
+                        <label for="address_add" class="text-right control-label">地址:</label>
+                        <textarea class="form-control" name="address" id="address_add" placeholder="地址详情"></textarea>
+                    </div>
+
+                    <div class="form-group" style="display:none">
+                        <button type="submit" id="expressSubmit_add" class="btn btn-default pull-right">保存</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <div id="expressWindow_update" style="display:none;">
+        <section class="content container-fluid">
+            <div class="overlay" style="display: none;">
+                <i class="fa  fa-spinner fa-spin"></i>
+            </div>
+            <div class="box-body">
+                <form id="expressForm_update" autocomplete="off" onsubmit="return false">
+                    <input type="hidden" name="id" id="id_update" value="">
+                    <div class="form-group">
+                        <label for="name_update" class="text-right control-label">姓名:</label>
+                        <input type="text" class="form-control" value="" name="name" id="name_update" placeholder="姓名">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone_update" class="text-right control-label">电话:</label>
+                        <input type="number" class="form-control" value="" name="phone" id="phone_update" placeholder="电话">
+                    </div>
+
+                    <!--<div class="form-group">-->
+                        <!--<label for="province_update" class="text-right control-label">省:</label>-->
+                        <!--<input type="text" class="form-control" value="" name="province" id="province_update" placeholder="省">-->
+                    <!--</div>-->
+
+                    <!--<div class="form-group">-->
+                        <!--<label for="city_update" class="text-right control-label">市:</label>-->
+                        <!--<input type="text" class="form-control" value="" name="city" id="city_update" placeholder="市">-->
+                    <!--</div>-->
+
+                    <!--<div class="form-group">-->
+                        <!--<label for="town_update" class="text-right control-label">区/县:</label>-->
+                        <!--<input type="text" class="form-control" value="" name="town" id="town_update" placeholder="区/县">-->
+                    <!--</div>-->
+                    <div class="form-group">
+                        <label for="address_update" class="text-right control-label">地址:</label>
+                        <textarea class="form-control" name="address" id="address_update" placeholder="地址详情"></textarea>
+                    </div>
+
+                    <div class="form-group" style="display:none">
+                        <button type="submit" id="expressSubmit_update" class="btn btn-default pull-right">保存</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </div>
+    <div id="expressWindow_upload" style="display:none;">
+        <section class="content container-fluid" style="height: auto;min-height: auto">
+            <div class="overlay" style="display: none;">
+                <i class="fa  fa-spinner fa-spin"></i>
+            </div>
+            <div class="box-body">
+                <form id="expressForm_upload" autocomplete="off" onsubmit="return false">
+                    <div class="form-group">
+                        <label class="text-right control-label">选择数据(后缀文件为 .xlsx .xls ):</label>
+                        <div class="input-group text-center">
+
+                            <span class="input-group-btn">
+                                        <button class="btn btn-success fileinput-button" style="border-radius: 5px ;margin: 15px auto">
+                                            <i class="fa fa-cloud-upload"></i>
+                                            点击上传物流信息(选择自动上传)
+                                            <input id="fileupload_update" type="file" class="upload" name="file">
+                                        </button>
+                             </span>
+                        </div>
+
+                        <div class="progress" style="margin-top:5px">
+                            <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="min-width: 2em;">0%</div>
+                        </div>
+                    </div>
+                    <div class="form-group" style="display:none">
+                        <button type="submit" id="expressSubmit_upload" class="btn btn-default pull-right">保存</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+    <!--jquery-->
+<script src="./蛋进粉系统_files/jquery.min.js"></script>
+<!--bootstrap-->
+<script src="./蛋进粉系统_files/bootstrap.js"></script>
+<script src="./蛋进粉系统_files/adminlte.min.js"></script>
+<script src="./蛋进粉系统_files/jquery.slimscroll.min.js"></script>
+<!--layer-->
+<script id="headLayer" src="./蛋进粉系统_files/layer.js"></script>
+
+<!--utils-->
+<script type="text/javascript" src="./蛋进粉系统_files/common-utils.js"></script>
+<script src="./蛋进粉系统_files/basicFunction.js"></script>
+<!--bootstrap-table-->
+<script type="text/javascript" src="./蛋进粉系统_files/bootstrap-table.js"></script>
+<script type="text/javascript" src="./蛋进粉系统_files/bootstrap-table-zh-CN.js"></script>
+<link rel="stylesheet" href="css/bootstrap-table.css">
+<!-- jquery form -->
+<script src="./蛋进粉系统_files/jquery.form.min.js"></script>
+<script src="./蛋进粉系统_files/jquery.serializejson.min.js"></script>
+<!-- Validation Plugin Js 1.16.0-->
+<script src="./蛋进粉系统_files/jquery.validate.min.js"></script>
+<script src="./蛋进粉系统_files/messages_zh.js"></script>
+<script src="./蛋进粉系统_files/additional-methods.js"></script>
+<!-- cookie -->
+<script src="./蛋进粉系统_files/jquery.cookie.min.js"></script>
+
+<!--menu-->
+<script src="./蛋进粉系统_files/main.js"></script>
+<style>
+    .table>tbody>tr>td:first-child, .table>tbody>tr>th:first-child, .table>thead>tr>td:first-child, .table>thead>tr>th:first-child {
+        padding-left: 0px;
+    }
+    .btn {
+        border-radius: 3px;
+    }
+</style>
+<script src="./蛋进粉系统_files/getInfo.js"></script>
+    <!-- 上传组建 -->
+<script type="text/javascript" src="./蛋进粉系统_files/jquery.ui.widget.js"></script>
+<script type="text/javascript" src="./蛋进粉系统_files/jquery.iframe-transport.js"></script>
+<script type="text/javascript" src="./蛋进粉系统_files/jquery.fileupload.js"></script>
+<script type="text/javascript" src="./蛋进粉系统_files/jquery.fileupload-process.js"></script>
+<script type="text/javascript" src="./蛋进粉系统_files/jquery.fileupload-validate.js"></script>
+<!-- 分片上传功能 -->
+<script type="text/javascript" src="./蛋进粉系统_files/chunked-upload.js"></script>
+<link rel="stylesheet" href="css/jquery.fileupload.css">
+
+    <script src="./蛋进粉系统_files/express.js"></script>
+
+<!--    <script>-->
+<!--        var initMain =function(){-->
+<!--            expressTableinit();-->
+<!--        };-->
+
+<!--        function expressWindowAdd(){-->
+<!--            alert(123)-->
+<!--            $initLayerActionWindow({-->
+<!--                title: $expressConfig.api.add.title,-->
+<!--                content: $expressConfig.window_add,-->
+<!--                submitButton: $expressConfig.submit_add,-->
+<!--                form: $expressConfig.form_add,-->
+<!--                area: [getWindowWidth(), '100%'],-->
+<!--                open: function() {-->
+<!--                    //初始化验证插件-->
+<!--                    $initValidate({-->
+<!--                        obj: $expressConfig.form_add,-->
+<!--                        url: $expressConfig.api.add.url,-->
+<!--                        rules:$expressConfig.rules,-->
+<!--                        refresh:$expressTableConfig.table,-->
+<!--                    });-->
+<!--                }-->
+<!--            });-->
+
+
+<!--        }-->
+<!--    </script>-->
+
+    <style>
+        em{
+            font-style: normal;
+            color: #f73131;
+        }
+    </style>
+
+</body></html>

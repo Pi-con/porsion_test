@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积分管理系统 - 发放积分</title>
+    <style>
+        /* 弹窗容器样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            width: 500px;
+            max-width: 90%;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            margin: 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .user-search-results {
+            border: 1px solid #eee;
+            border-radius: 4px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .user-item {
+            padding: 10px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+        }
+
+        .user-item:hover {
+            background-color: #f9f9f9;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+
+        .btn-secondary {
+            background-color: #f8f9fa;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .points-preview {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .points-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+<!-- 这是模拟的弹窗，实际使用时需要JavaScript控制显示/隐藏 -->
+<div class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h3 class="modal-title">发放积分</h3>
+            <button class="modal-close"  onclick="window.history.back()">&times;</button>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="userSearch">选择用户</label>
+                <select id="userSearch" class="form-control">
+                    <option value="">-- 请选择 --</option>
+                    <option value="activity">张三</option>
+                    <option value="performance">李四</option>
+                    <option value="correction">王五</option>
+                    <option value="other">赵六</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pointsAmount">积分数量</label>
+                <input type="number" id="pointsAmount" class="form-control" placeholder="输入积分数量" min="1">
+            </div>
+
+            <div class="form-group">
+                <label for="pointsReason">发放原因</label>
+                <select id="pointsReason" class="form-control">
+                    <option value="">-- 请选择发放原因 --</option>
+                    <option value="activity">活动奖励</option>
+                    <option value="performance">表现优秀</option>
+                    <option value="correction">积分修正</option>
+                    <option value="other">其他原因</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pointsRemark">备注说明</label>
+                <textarea id="pointsRemark" class="form-control" rows="3" placeholder="可填写具体说明"></textarea>
+            </div>
+
+            <div class="points-preview">
+                <div>即将发放</div>
+                <div class="points-value">0 积分</div>
+                <div>给 <span id="selectedUserName">未选择用户</span></div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button class="btn btn-secondary"  onclick="window.history.back()">取消</button>
+            <button class="btn btn-primary">确认发放</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 这里应该是控制弹窗显示/隐藏的JavaScript代码
+    // 由于您要求功能无需实现，这里只做演示
+
+    // 模拟搜索功能
+    document.getElementById('userSearch').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const results = document.getElementById('searchResults');
+        const items = results.querySelectorAll('.user-item');
+
+        if (searchTerm.length > 0) {
+            results.style.display = 'block';
+            items.forEach(item => {
+                if (item.textContent.toLowerCase().includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        } else {
+            results.style.display = 'none';
+        }
+    });
+
+    // 模拟选择用户
+    document.querySelectorAll('.user-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.getElementById('userSearch').value = this.textContent.split(' (')[0];
+            document.getElementById('selectedUserName').textContent = this.textContent.split(' (')[0];
+            document.getElementById('searchResults').style.display = 'none';
+        });
+    });
+
+    // 模拟积分数量变化
+    document.getElementById('pointsAmount').addEventListener('input', function() {
+        const points = this.value || '0';
+        document.querySelector('.points-value').textContent = points + ' 积分';
+    });
+</script>
+<script th:src="@{/webjars/jquery/3.6.0/jquery.min.js}"></script>
+<script>
+    //默认跳转login
+    $(document).ready(function() {
+        // 检查登录状态并加载用户信息
+        function checkLogin() {
+            $.ajax({
+                url: '/LoginApi/currentUser',
+                type: 'GET',
+                success: function(data) {
+                },
+                error: function() {
+                    window.location.href = '/';
+                }
+            });
+        }
+
+        // 初始检查
+        checkLogin();
+    });
+
+
+</script>
+</body>
+</html>

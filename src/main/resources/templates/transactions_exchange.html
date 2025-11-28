@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>积分管理系统 - 兑换好礼</title>
+    <style>
+        /* 保持与主页面一致的样式 */
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #f8f9fa;
+        }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .modal-container {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 800px;
+            max-width: 90%;
+            overflow: hidden;
+        }
+        .modal-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f8f8f8;
+        }
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+        }
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        .close-btn:hover {
+            color: #333;
+        }
+        .modal-body {
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        .row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .col {
+            flex: 1;
+        }
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #45a049;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+        .modal-footer {
+            padding: 15px 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            background-color: #f8f8f8;
+        }
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .gift-item {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .gift-item:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        .gift-item.selected {
+            border-color: var(--primary-color);
+            background-color: rgba(76, 175, 80, 0.1);
+        }
+        .gift-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+        .gift-item h4 {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .gift-item p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        .points-display {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        .search-box {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+        .order-number-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .order-number-input {
+            flex: 1;
+        }
+        /* 加载动画 */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            display: none;
+        }
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* 之前的样式保持不变... */
+
+        /* 新增成功提示样式 */
+        .success-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .success-notification.show {
+            transform: translateX(0);
+        }
+
+        .success-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: #4CAF50;
+        }
+
+        .success-content {
+            flex: 1;
+        }
+
+        .success-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .success-message {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background-color: rgba(255, 255, 255, 0.5);
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            display: block;
+            height: 100%;
+            width: 100%;
+            background-color: white;
+            animation: progress 3s linear forwards;
+        }
+
+        @keyframes progress {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        /* 在原有的success-notification样式后面添加 */
+
+        /* 失败通知样式 */
+        .error-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #f44336; /* 红色背景 */
+            color: white;
+            padding: 15px 25px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .error-notification.show {
+            transform: translateX(0);
+        }
+
+        .error-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 10px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .error-icon svg {
+            width: 16px;
+            height: 16px;
+            fill: #f44336;
+        }
+
+        .error-content {
+            flex: 1;
+        }
+
+        .error-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .error-message {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .error-notification .progress-bar::after {
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+<!-- 加载动画 -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+</div>
+
+<div class="modal-container">
+    <div class="modal-header">
+        <h2>兑换好礼</h2>
+        <button class="close-btn" onclick="window.history.back()">&times;</button>
+    </div>
+
+    <div class="modal-body">
+        <div class="points-display">
+            当前可用积分: <span id="current-points">2,450</span>
+        </div>
+
+        <div class="form-group">
+            <label for="order-number">订单号</label>
+            <div class="order-number-group">
+                <input type="text" id="order-number" class="form-control order-number-input" readonly>
+                <button class="btn btn-primary btn-sm" onclick="generateOrderNumber()">生成订单号</button>
+            </div>
+        </div>
+
+        <div class="gift-grid">
+            <!-- 动态加载礼品列表 -->
+            <div class="gift-item" data-value="1" data-product-id="1" data-points-cost="200">
+                <img src="products/coffee.jpg" alt="星巴克咖啡券">
+                <h4>星巴克咖啡券</h4>
+                <p id="noto">200积分</p>
+                <p>中杯美式咖啡兑换券</p>
+            </div>
+            <div class="gift-item" data-value="2" data-product-id="2" data-points-cost="300">
+                <img src="products/movie.jpg" alt="电影票">
+                <h4>电影票</h4>
+                <p>300积分</p>
+                <p>任意场次2D电影票</p>
+            </div>
+            <div class="gift-item" data-value="3" data-product-id="3" data-points-cost="1500">
+                <img src="products/speaker.jpg" alt="蓝牙音箱">
+                <h4>蓝牙音箱</h4>
+                <p>1500积分</p>
+                <p>便携式无线蓝牙音箱</p>
+            </div>
+            <div class="gift-item" data-value="4" data-product-id="4" data-points-cost="500">
+                <img src="products/lesson.jpg" alt="1小时课程">
+                <h4>1小时课程</h4>
+                <p>500积分</p>
+                <p>一对一专业课程</p>
+            </div>
+            <div class="gift-item" data-value="5"  data-points-cost="800">
+                <img src="products/tshirt.jpg" alt="定制T恤">
+                <h4>定制T恤</h4>
+                <p>800积分</p>
+                <p>个性化定制T恤</p>
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 30px;">
+            <label for="delivery-info">收货信息</label>
+            <textarea id="delivery-info" class="form-control" rows="3" placeholder="如果是实物礼品，请填写收货地址和联系方式"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="remarks">备注</label>
+            <textarea id="remarks" class="form-control" rows="2" placeholder="可填写特殊要求或其他说明"></textarea>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.history.back()">取消</button>
+        <button class="btn btn-primary" onclick="confirmExchange()">确认兑换</button>
+    </div>
+    <!-- 新增成功提示元素 -->
+    <div class="success-notification" id="successNotification">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+            </svg>
+        </div>
+        <div class="success-content">
+            <div class="success-title">操作成功</div>
+            <div class="success-message">添加成功</div>
+        </div>
+        <div class="progress-bar"></div>
+    </div>
+    <!-- 失败通知元素 -->
+    <div class="error-notification" id="errorNotification">
+        <div class="error-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+            </svg>
+        </div>
+        <div class="error-content">
+            <div class="error-title">操作失败</div>
+            <div class="error-message" id="errorMessage">添加失败</div>
+        </div>
+    </div>
+</div>
+
+<!-- 引入jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    //默认跳转login
+    $(document).ready(function() {
+        // 检查登录状态并加载用户信息
+        function checkLogin() {
+            $.ajax({
+                url: '/LoginApi/currentUser',
+                type: 'GET',
+                success: function(data) {
+                },
+                error: function() {
+                    window.location.href = '/';
+                }
+            });
+        }
+
+        // 初始检查
+        checkLogin();
+    });
+
+    // 当前用户ID设为固定值1
+    const CURRENT_USER_ID = 1;
+
+    // 生成随机订单号
+    function generateOrderNumber() {
+        const timestamp = new Date().getTime();
+        const randomNum = Math.floor(Math.random() * 10000);
+        const orderNumber = `ORD${timestamp}${randomNum.toString().padStart(4, '0')}`;
+        document.getElementById('order-number').value = orderNumber;
+    }
+
+    // 页面加载时自动生成订单号
+    window.onload = generateOrderNumber;
+
+    // 礼品选择逻辑（保持不变）
+    document.querySelectorAll('.gift-item').forEach(item => {
+        item.addEventListener('click', function() {
+            document.querySelectorAll('.gift-item').forEach(i => i.classList.remove('selected'));
+            this.classList.add('selected');
+        });
+    });
+
+    // 确认兑换逻辑（重点优化数据获取）
+    function confirmExchange() {
+        const orderNumber = document.getElementById('order-number').value;
+        const selectedGift = document.querySelector('.gift-item.selected');
+        const deliveryInfo = document.getElementById('delivery-info').value;
+        const remarks = document.getElementById('remarks').value;
+
+        // 验证必选字段
+        if (!orderNumber) return alert('请先生成订单号');
+        if (!selectedGift) return alert('请选择要兑换的礼品');
+
+        // 提取关键数据（优化点）
+        const productId = selectedGift.getAttribute('data-product-id');
+        const pointsSpent = parseInt(selectedGift.getAttribute('data-points-cost'));
+        const giftName = selectedGift.querySelector('h4').textContent;
+
+        // 检查积分是否足够
+        const currentPoints = parseInt($('#current-points').text().replace(/,/g, ''));
+        if (currentPoints < pointsSpent) return alert('积分不足，无法兑换该礼品');
+
+        if (confirm(`确认兑换 ${giftName} (${pointsSpent}积分)？订单号: ${orderNumber}`)) {
+            showLoading();
+
+            // 构造请求数据（明确字段名，确保与后端一致）
+            const redemptionData = {
+                order_number: orderNumber,        // 建议后端字段使用驼峰命名
+                user_id: CURRENT_USER_ID,         // user_id 设为固定值1
+                product_id: parseInt(productId),  // 转为数字类型
+                points_spent: pointsSpent,        // 积分消耗值
+                notes: remarks,                // 备注信息
+                status: 'pending'                // 订单状态
+            };
+
+            // 发送AJAX请求（优化错误处理和字段一致性）
+            $.ajax({
+                url: '/transactionsApi/transactions/add ',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(redemptionData),
+                success: function(response) {
+                        showSuccessNotification();
+                        setTimeout(function() {
+                            window.location.href = '/transactions'; // 返回首页
+                        }, 3000);
+                },
+                error: function(xhr,error) {
+                    console.log("Error:", error);
+                    // 使用新的错误提示
+                    let errorMsg = "添加失败！";
+                    showErrorNotification(errorMsg);
+                }
+            });
+        }
+    }
+    // 显示错误通知函数
+    function showErrorNotification(message) {
+        const notification = document.getElementById('errorNotification');
+        const messageElement = document.getElementById('errorMessage');
+
+        // 设置错误消息
+        messageElement.textContent = message || '操作失败';
+
+        notification.classList.add('show');
+
+        // 3秒后自动隐藏
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+
+    // 显示成功通知函数
+    function showSuccessNotification() {
+        const notification = document.getElementById('successNotification');
+        notification.classList.add('show');
+
+        // 3秒后自动隐藏
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 3000);
+    }
+
+
+    // 加载动画函数（保持不变）
+    function showLoading() { $('#loadingOverlay').show(); }
+    function hideLoading() { $('#loadingOverlay').hide(); }
+</script>
+</body>
+</html>
